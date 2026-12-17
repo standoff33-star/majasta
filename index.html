@@ -1,0 +1,118 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f9fa"><meta name="apple-mobile-web-app-capable" content="yes"><title>まじゃスタ！</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f9fa;color:#34465c;font:16px/1.65 system-ui,sans-serif}main{max-width:540px;margin:auto;padding:24px 18px}h1{color:#398e94;font-size:36px;margin:0}h2{font-size:21px}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #dce8ed;background:white;border-radius:15px;padding:14px;width:100%;text-align:left;margin:5px 0;min-height:48px}button:disabled{opacity:1;cursor:default}.center{text-align:center}.small{font-size:13px;color:#64778c}.tabs{display:flex;gap:6px;background:#e5eef1;padding:4px;border-radius:15px;margin:20px 0}.tabs button{text-align:center;border:0;margin:0;background:transparent}.tabs .active{background:white;color:#287e84;font-weight:bold}.tile{display:inline-block;background:white;border:1px solid #dce8ed;border-bottom:5px solid #a5d9d3;border-radius:7px;padding:5px 12px;font-size:25px;margin:5px;color:#398e94}.category{display:flex;align-items:center;gap:12px}.symbol{padding:12px;border-radius:12px;font-weight:bold;min-width:46px;text-align:center}.primary{background:#398e94;color:white;text-align:center;font-weight:bold}.back{border:0;background:transparent;padding:0;width:auto}.meta{display:flex;justify-content:space-between;font-size:13px;color:#64778c}.track{height:7px;background:#e1eaed;border-radius:8px;overflow:hidden;margin:10px 0 20px}.track i{display:block;height:100%;background:#69bdb5}.right{background:#e1f5e9;border-color:#8ac9a6}.wrong{background:#ffeaee;border-color:#e7a4b3}.explain{background:white;border:1px solid #dce8ec;padding:16px;border-radius:15px;margin:12px 0}.score{font-size:58px;font-weight:bold;color:#398e94}.pill{display:inline-block;background:#e1f1ee;color:#347e78;padding:4px 12px;border-radius:20px;font-size:12px}</style><main id="app"></main><script>
+const Y=`立直|1|0|門前でテンパイし所定の条件でリーチを宣言する
+門前清自摸和|1|0|門前でツモアガリする
+断么九|1|1|2〜8の数牌だけで構成する
+平和|1|0|門前で全順子・役牌以外の雀頭・両面待ちでアガる
+一盃口|1|0|門前で同じ順子を2組作る
+役牌・白|1|1|白の刻子または槓子を作る
+役牌・發|1|1|發の刻子または槓子を作る
+役牌・中|1|1|中の刻子または槓子を作る
+役牌・自風牌|1|1|自分の座席の風牌を刻子または槓子にする
+役牌・場風牌|1|1|場の風牌を刻子または槓子にする
+一発|1|0|リーチ後、鳴きなどで中断されず所定の一巡以内にアガる
+海底摸月|1|1|局の最後の通常ツモ牌でアガる
+河底撈魚|1|1|局の最後の打牌でロンする
+嶺上開花|1|1|カンの後の嶺上牌でアガる
+搶槓|1|1|原則として他家の加槓に対してロンする
+ダブルリーチ|2|0|鳴きなどのない最初の自分の打牌でリーチする
+七対子|2|0|異なる7種類の対子を作る
+対々和|2|2|4面子すべてを刻子または槓子にする
+三暗刻|2|2|暗刻または暗槓を3組作る
+三色同順|2|1|萬子・筒子・索子で同じ数字の順子を作る|4
+一気通貫|2|1|同じ種類で123・456・789の順子を作る
+混全帯么九|2|1|全ての面子と雀頭に1・9・字牌のいずれかを含み、順子と字牌を使う
+混老頭|2|2|1・9・字牌だけで構成する
+三色同刻|2|2|3種類の数牌で同じ数字の刻子または槓子を作る
+小三元|2|2|三元牌の2種類を面子、残りを雀頭にする
+三槓子|2|2|槓子を3組作る
+混一色|3|2|1種類の数牌と字牌だけで構成する
+純全帯么九|3|2|全ての面子と雀頭に1または9を含み、字牌を使わず順子を含む
+二盃口|3|0|門前で同一順子のペアを2組作る
+清一色|6|5|1種類の数牌だけで構成する
+国士無双|13|0|13種類の么九牌とそのうち1種類の対子を作る
+国士無双十三面待ち|26|0|13種類の么九牌を1枚ずつ持ち、そのいずれかでアガる
+四暗刻|13|0|暗刻または暗槓を4組作る
+四暗刻単騎|26|0|4組の暗刻または暗槓が完成し雀頭を単騎待ちする
+大三元|13|13|白・發・中を全て刻子または槓子にする
+小四喜|13|13|風牌の3種類を面子、残りを雀頭にする
+大四喜|26|26|4種類全ての風牌を刻子または槓子にする
+字一色|13|13|字牌だけで構成する
+清老頭|13|13|1と9の数牌だけで構成する
+緑一色|13|13|二・三・四・六・八索と發の範囲内の牌だけで構成する
+四槓子|13|13|槓子を4組作る
+九蓮宝燈|13|0|門前で同一種類の1112345678999に同種類の数牌を1枚加える
+純正九蓮宝燈|26|0|門前で同一種類の1112345678999から9種類全てを待つ
+天和|13|0|親が最初の配牌でアガリ形を完成させている
+地和|13|0|子が鳴きなどの中断がない最初のツモでアガる`.split('\n').map(x=>x.split('|'));
+const T=`刻子（コーツ）|同じ牌3枚の組
+順子（シュンツ）|同じ種類の数牌で数字が連続する3枚の組
+対子（トイツ）|同じ牌2枚の組
+槓子（カンツ）|カンによって1面子として扱う同じ牌4枚の組
+面子|順子・刻子・槓子の総称
+雀頭|通常のアガリ形で頭となる対子
+数牌|萬子・筒子・索子の総称
+字牌|東・南・西・北・白・發・中の総称
+三元牌|白・發・中の総称
+風牌|東・南・西・北の総称
+么九牌|1・9の数牌と字牌の総称
+中張牌|2〜8の数牌の総称
+門前|チー・ポン・明槓をしていない状態
+副露|他家の捨て牌を使って面子を作ること
+ツモ|自分で牌を引くこと、またはその牌でアガること
+ロン|他家の捨て牌などでアガること
+ポン|他家の捨て牌を使って刻子を作ること
+チー|上家の捨て牌を使って順子を作ること|4
+カン|同じ牌4枚を槓子として扱う宣言
+暗刻|自力で完成させた刻子
+明刻|ポンや双碰待ちのロンで完成した刻子
+暗槓|自分で集めた同じ牌4枚でカンすること
+加槓|ポンした刻子に同じ牌を1枚加えてカンすること
+大明槓|手牌の暗刻に他家の捨て牌を加えてカンすること
+聴牌|あと1枚でアガリ形が完成する状態
+一向聴|テンパイまであと1段階の状態
+ノーテン|テンパイしていない状態
+有効牌|手牌をアガリに近づける牌
+両面待ち|連続する2枚の両端の牌を待つ形
+嵌張待ち|順子の中央の牌を待つ形
+辺張待ち|12から3、または89から7を待つ形
+単騎待ち|雀頭を完成させる待ち
+双碰待ち|2組の対子のどちらかを刻子にする待ち
+捨て牌によるフリテン|自分の河に現在の待ち牌がありロンできない状態
+ドラ|アガリ時に翻数を加算する牌
+ドラ表示牌|ドラとなる牌を示す牌
+赤ドラ|赤色で表示された特別なドラ牌
+裏ドラ|リーチしてアガった人が確認できる追加のドラ
+抜きドラ|三麻で北を抜いて得るドラ|3
+翻|役やドラなどによる得点計算の単位
+符|面子や待ちなどに応じた点数計算の要素
+食い下がり|鳴くことで特定の役の翻数が下がること
+食いタン|副露して成立させたタンヤオ
+親|その局の東家
+子|その局の親以外のプレイヤー
+上家|自分の直前のツモ順のプレイヤー
+下家|自分の次のツモ順のプレイヤー
+対面|自分の正面のプレイヤー|4
+河|各プレイヤーの捨て牌が並ぶ場所
+牌山|ツモなどに使うために積まれた牌
+王牌|通常のツモに使用しない14枚の牌
+配牌|局の開始時に配られる牌
+放銃|自分の捨て牌などで他家にロンされること
+流局|誰もアガらず局が終了すること
+連荘|同じプレイヤーが親を続けること
+供託|リーチ棒などとして卓上に預けられた点数
+役満|特別な成立条件を持つ高得点の役
+現物|対象の相手がすでに捨てている牌など
+ベタオリ|アガリよりも放銃回避を優先すること
+打牌|手牌から牌を1枚捨てること
+自風牌|自分の座席の風に対応する牌
+場風牌|その場の風に対応する牌`.split('\n').map(x=>x.split('|'));
+const R=[['刻子を作れる牌は？','数牌と字牌','数牌のみ','字牌のみ'],['順子を作れる牌は？','数牌のみ','字牌のみ'],['暗槓をすると門前ではなくなる？','門前のまま','門前ではなくなる'],['ドラだけでアガれる？','アガれない','アガれる'],['フリテンでもツモアガリできる？','できる','できない'],['四麻の使用牌は何枚？','136枚','108枚','144枚','@4'],['三麻の使用牌は何枚？','108枚','136枚','144枚','@3'],['三麻で使用しない牌は？','二萬〜八萬','二筒〜八筒','二索〜八索','@3'],['三麻でチーはできる？','できない','できる','@3'],['三麻で抜きドラにできる牌は？','北','東','白','中','@3'],['三麻で三色同順は成立する？','成立しない','成立する','@3'],['三麻で三色同刻を作れる数字は？','1と9','2と8','全ての数字','@3']];
+const app=document.querySelector('#app'),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},han=x=>+x===0?'成立しない':+x===13?'役満':+x===26?'ダブル役満':x+'翻',names={h:'役・翻数・鳴き',c:'役の成立条件',t:'麻雀用語',a:'ミックスクイズ'};let rule='4',cat='a',limit=10,deck=[],q,done=0,score=0,miss=[],picked=null,review=false;function bank(){let ys=Y.filter(x=>!x[4]||x[4]===rule),ts=T.filter(x=>!x[2]||x[2]===rule),out=[];const add=(q,a,p,e)=>out.push({q,a,p:[...new Set(p)].filter(x=>x!==a),e});for(let [n,m,o,d] of ys){if(cat==='h'||cat==='a'){let p=+m>=13?['役満','ダブル役満','6翻']:['1翻','2翻','3翻','4翻','5翻','6翻'];add(n+'の門前での価値は？（役単体）',han(m),p,d);add(n+'は副露した手でも成立する？',+o?'成立する':'成立しない',['成立する','成立しない'],+o?'副露時：'+han(o):'門前限定');if(+o)add(n+'の副露時の価値は？',han(o),p,d);if(+o&&+m<13)add(n+'は食い下がりする？',+m>+o?'する':'しない',['する','しない'],'門前'+han(m)+'・副露'+han(o))}if(cat==='c'||cat==='a'){add(n+'の成立条件は？',d,ys.map(x=>x[3]),n+'：'+d);add('「'+d+'」を表す役は？',n,ys.map(x=>x[0]),d)}}if(cat==='t'||cat==='a'){for(let [n,d] of ts){add(n+'とは？',d,ts.map(x=>x[1]),n+'：'+d);add('「'+d+'」を表す用語は？',n,ts.map(x=>x[0]),d)}for(let [n,a,...p] of R){let tag=p.find(x=>x.startsWith('@'));if(!tag||tag==='@'+rule)add(n,a,p.filter(x=>!x.startsWith('@')),a)}}return out}
+function home(){app.innerHTML='<div class="center"><span class="pill">はじめての麻雀</span><div><span class="tile">一</span><span class="tile" style="color:#cf829e;border-bottom-color:#efc0d2">中</span><span class="tile" style="color:#8d85bc">發</span></div><h1>まじゃスタ！</h1><div class="small">毎日ちょっとずつ、麻雀が好きになる。</div></div><div class="tabs">'+['4','3'].map(r=>`<button class="${rule===r?'active':''}" onclick="rule='${r}';home()">${r==='4'?'四人':'三人'}麻雀</button>`).join('')+'</div><b>初級レッスン</b>'+[['h','翻','#e1f2ee','何翻？ 鳴いても大丈夫？'],['c','役','#fce8ee','役が成立する条件を覚えよう'],['t','Aa','#eeeafa','麻雀の言葉を覚えよう'],['a','✦','#fff1d9','全部のジャンルから出題']].map(([k,s,b,d])=>`<button class="category" onclick="setup('${k}')"><span class="symbol" style="background:${b}">${s}</span><span><b>${names[k]}</b><br><span class="small">${d}</span></span></button>`).join('')+'<p class="small center">Ver.0.4 β ／ 非公式麻雀学習アプリ<br>雀魂ルールを参考にした試作版・全問照合前</p>'}
+function setup(c){cat=c;app.innerHTML='<button class="back" onclick="home()">‹ ホーム</button><h2>'+names[c]+'</h2><p>今日は何問チャレンジする？</p>'+[5,10,20,0].map(n=>`<button onclick="start(${n})">${n?n+'問':'無限チャレンジ'}</button>`).join('')}
+function start(n,custom){limit=n;deck=sh(custom||bank());done=score=0;miss=[];review=!!custom;next()}
+function next(){if(limit&&done>=limit||review&&!deck.length)return finish();if(!deck.length)deck=sh(bank());q=deck.pop();q={...q,opts:sh([q.a,...sh(q.p).slice(0,Math.random()<.25?2:3)])};picked=null;render()}
+function render(){app.innerHTML='<div class="meta"><button class="back" onclick="done?finish():home()">‹ 終了する</button><span>'+names[cat]+'</span></div><div class="meta"><span>第 '+(done+(picked===null?1:0))+'問'+(limit?' / '+limit:'')+'</span><span>正解 '+score+'問</span></div><div class="track"><i style="width:'+(limit?done/limit*100:100)+'%"></i></div><span class="pill">'+(rule==='4'?'四麻':'三麻')+'・初級</span><h2>'+q.q+'</h2>'+q.opts.map((o,i)=>`<button ${picked!==null?'disabled':''} class="${picked!==null?(o===q.a?'right':o===picked?'wrong':''):''}" onclick="answer(${i})">${String.fromCharCode(65+i)}　${o}</button>`).join('')+(picked!==null?'<div class="explain"><b>'+(picked===q.a?'✓ 正解！ いい感じ！':'もう少し！ 覚えておこう')+'</b><p>正解：'+q.a+'</p><span class="small">'+q.e+'</span></div><button class="primary" onclick="next()">'+(limit&&done>=limit?'結果を見る':'次の問題へ ›')+'</button>':'')}
+function answer(i){if(picked!==null)return;picked=q.opts[i];done++;if(picked===q.a)score++;else miss.push(q);render()}
+function finish(){app.innerHTML='<div class="center"><span class="pill">LESSON COMPLETE</span><h2>おつかれさま！</h2><div class="score">'+(done?Math.round(score/done*100):0)+'%</div><p>'+done+'問中 '+score+'問正解</p></div>'+(miss.length?'<button class="primary" onclick="start(miss.length,[...miss])">間違えた問題を復習する</button>':'')+'<button onclick="setup(cat)">もう一度チャレンジ</button><button onclick="home()">ホームに戻る</button>'+miss.map(x=>'<div class="explain"><b>'+x.q+'</b><p>'+x.a+'</p><span class="small">'+x.e+'</span></div>').join('')}
+home();</script></html>
